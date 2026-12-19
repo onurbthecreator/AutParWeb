@@ -5,516 +5,464 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AutPar | Automação Industrial e Painéis Elétricos em Cambé, PR</title>
 <meta name="description" content="AutPar Fabricação de Máquinas e Equipamentos: instalação, automação industrial, montagem de painéis elétricos (CLPs, IHMs) e manutenção em Cambé, PR, desde 2008. Agora com monitoramento remoto de equipamentos.">
+<meta name="theme-color" content="#E01423">
+<meta name="color-scheme" content="light">
+<!-- O site já tem seções escuras desenhadas; impede extensões como o Dark Reader de distorcer as cores da marca -->
+<meta name="darkreader-lock">
+<script>document.documentElement.className += ' js';</script>
+
+<!-- Favicon: quadrado vermelho/azul da marca -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2312459C'/%3E%3Cpath d='M0 10a10 10 0 0 1 10-10h22v64H10A10 10 0 0 1 0 54z' fill='%23E01423'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='34' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
+
+<!-- Prévia do link no WhatsApp, Facebook, LinkedIn etc.
+     Quando o site tiver domínio, troque "images/og-autpar.jpg" pelo endereço
+     completo (ex.: https://www.autpar.com.br/images/og-autpar.jpg) e preencha og:url. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AutPar">
+<meta property="og:title" content="AutPar | Automação Industrial e Painéis Elétricos em Cambé, PR">
+<meta property="og:description" content="Instalação, automação, painéis elétricos (CLPs, IHMs) e manutenção industrial na região de Londrina desde 2008. Agora com monitoramento remoto.">
+<meta property="og:image" content="images/og-autpar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Dados da empresa para o Google (busca local) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "AutPar",
+  "legalName": "Aut-Par Fabricação de Máquinas e Equipamentos Ltda",
+  "taxID": "09.333.505/0001-42",
+  "description": "Instalação e automação de máquinas e equipamentos industriais, montagem e manutenção de painéis elétricos (CLPs, IHMs e servo acionamentos), instalações hidráulicas, capacitação técnica NR12 e monitoramento remoto de equipamentos.",
+  "foundingDate": "2008-01-25",
+  "telephone": "+55-43-3253-2648",
+  "image": "images/og-autpar.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Paranaguá, 121, Jardim Ana Eliza",
+    "addressLocality": "Cambé",
+    "addressRegion": "PR",
+    "postalCode": "86187-430",
+    "addressCountry": "BR"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": -23.2984395, "longitude": -51.2279714 },
+  "hasMap": "https://maps.google.com/?cid=9950350503862519022",
+  "areaServed": "Região de Londrina, PR",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "08:00",
+    "closes": "18:00"
+  }]
+}
+</script>
+
+<!-- Fontes: Big Shoulders Display (títulos, condensada e industrial) + General Sans (texto) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+
 <style>
   /* =========================================================
-     TOKENS
+     BASE
   ========================================================= */
   :root{
-    --red: #E01423;
-    --red-dark: #B10E1B;
-    --blue: #12459C;
-    --blue-dark: #0B2F6B;
-    --ink: #14181C;
-    --ink-soft: #262B31;
-    --steel: #55606B;
-    --steel-light: #8A94A0;
-    --paper: #EFF1ED;
-    --paper-2: #E3E5DD;
-    --white: #FFFFFF;
-    --amber: #F2A900;
-    --font-display: 'Oswald', sans-serif;
-    --font-body: 'IBM Plex Sans', sans-serif;
-    --ease: cubic-bezier(.22,.61,.36,1);
-    --radius: 3px;
-    --max: 1200px;
+    --red:#E01423;
+    --red-deep:#9E0B16;
+    --maroon:#2B0609;
+    --blue:#12459C;
+    --blue-light:#3B74E0;
+    --black:#0A0A0A;
+    --paper:#F3F1EC;
+    --ink:#111111;
+    --display:'Big Shoulders Display', 'Arial Narrow', sans-serif;
+    --body:'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --max:1280px;
+    --pad:clamp(20px, 5vw, 64px);
   }
-
   *,*::before,*::after{ box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
   body{
-    margin:0;
-    font-family:var(--font-body);
-    color:var(--ink);
-    background:var(--paper);
-    line-height:1.6;
+    margin:0; font-family:var(--body); font-size:1.02rem; line-height:1.55;
+    color:var(--ink); background:var(--black);
     -webkit-font-smoothing:antialiased;
   }
   img{ max-width:100%; display:block; }
   a{ color:inherit; }
-  h1,h2,h3,h4{
-    font-family:var(--font-display);
-    font-weight:600;
-    line-height:1.1;
-    margin:0 0 .5em;
-    letter-spacing:.2px;
-  }
-  p{ margin:0 0 1em; color:var(--steel); max-width:62ch; }
-  section{ scroll-margin-top:78px; }
-  .container{ max-width:var(--max); margin:0 auto; padding:0 24px; }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:.85rem; font-weight:600; color:var(--red);
-    margin-bottom:14px;
-  }
-  .eyebrow::before{
-    content:''; width:22px; height:2px; background:var(--red); display:inline-block;
-  }
-  .eyebrow.blue{ color:var(--blue); }
-  .eyebrow.blue::before{ background:var(--blue); }
-  .eyebrow.on-dark{ color:var(--amber); }
-  .eyebrow.on-dark::before{ background:var(--amber); }
+  p{ margin:0 0 1em; }
+  section{ scroll-margin-top:70px; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 var(--pad); }
 
-  /* brand wordmark: Aut in red, Par in blue */
-  .brand{ font-family:var(--font-display); font-weight:700; }
-  .brand .aut{ color:var(--red); }
-  .brand .par{ color:var(--blue); }
-
-  .split-bar{
-    height:5px; width:100%;
-    background:linear-gradient(90deg, var(--red) 0 50%, var(--blue) 50% 100%);
+  .display{
+    font-family:var(--display); font-weight:800; text-transform:uppercase;
+    line-height:.9; letter-spacing:.002em; margin:0;
   }
 
-  /* buttons */
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:10px;
-    font-family:var(--font-body); font-weight:600; font-size:.95rem;
-    padding:14px 26px; border-radius:var(--radius);
-    border:1.5px solid transparent; cursor:pointer;
-    transition:transform .25s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
-    text-decoration:none;
+  /* rótulo pequeno com bolinha */
+  .tag{
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:.72rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase;
+    margin-bottom:22px;
   }
-  .btn:active{ transform:translateY(1px); }
-  .btn-primary{ background:var(--red); color:var(--white); }
-  .btn-primary:hover{ background:var(--red-dark); }
-  .btn-outline-dark{ border-color: rgba(20,24,28,.35); color:var(--ink); background:transparent; }
-  .btn-outline-dark:hover{ border-color:var(--ink); background:rgba(20,24,28,.05); }
-  .btn-outline-light{ border-color:rgba(255,255,255,.55); color:var(--white); background:transparent; }
-  .btn-outline-light:hover{ border-color:#fff; background:rgba(255,255,255,.1); }
-  .btn-block{ width:100%; }
+  .tag::before{ content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
 
-  /* Contato: o verde do WhatsApp fica só no botão flutuante, o resto segue a marca */
-  .btn svg{ width:18px; height:18px; flex:0 0 18px; }
-  .nav-tel{
-    color:rgba(255,255,255,.9); font-size:.92rem; font-weight:600;
-    text-decoration:none; white-space:nowrap;
+  /* botões em pílula */
+  .pill{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:13px 22px; border-radius:999px; border:1.5px solid transparent;
+    font-family:var(--body); font-size:.76rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+    text-decoration:none; cursor:pointer; white-space:nowrap;
+    background:var(--black); color:#fff;
+    transition:background-color .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
   }
-  .nav-tel:hover{ color:#fff; text-decoration:underline; }
-  .info-item .v a, footer .footer-col a{ color:inherit; text-decoration:none; }
-  .info-item .v a:hover, footer .footer-col a:hover{ text-decoration:underline; }
+  .pill:hover{ transform:translateY(-2px); }
+  .pill svg{ width:14px; height:14px; flex:0 0 14px; }
+  .pill-light{ background:#fff; color:var(--ink); }
+  .pill-red{ background:var(--red); color:#fff; }
+  .pill-red:hover{ background:#C10F1D; }
+  .pill-line{ background:transparent; border-color:currentColor; }
 
-  .whats-float{
-    position:fixed; right:20px; bottom:20px; z-index:900;
-    display:inline-flex; align-items:center; justify-content:center;
-    width:52px; height:52px; border-radius:999px;
-    background:#25D366; color:#fff;
-    text-decoration:none; box-shadow:0 8px 22px rgba(0,0,0,.26);
-    transition:transform .25s var(--ease), background-color .25s var(--ease);
-  }
-  .whats-float:hover{ background:#1DAF52; transform:translateY(-2px); }
-  .whats-float svg{ width:26px; height:26px; }
-  @media (max-width: 760px){
-    .whats-float{ right:16px; bottom:16px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--blue-light); outline-offset:3px;
   }
 
-  /* =========================================================
-     SCROLL REVEAL
-  ========================================================= */
-  .reveal{
-    opacity:0;
-    transform:translateY(30px);
-    transition:opacity .8s var(--ease), transform .8s var(--ease);
-  }
-  .reveal.in-view{ opacity:1; transform:translateY(0); }
-  .reveal-left{ transform:translateX(-34px); }
-  .reveal-left.in-view{ transform:translateX(0); }
-  .reveal-right{ transform:translateX(34px); }
-  .reveal-right.in-view{ transform:translateX(0); }
-  .reveal-big{ transform:translateY(44px) scale(.98); }
-  .reveal-big.in-view{ transform:translateY(0) scale(1); }
-
-  .services-list .service-row:nth-child(1){ transition-delay:0s; }
-  .services-list .service-row:nth-child(2){ transition-delay:.07s; }
-  .services-list .service-row:nth-child(3){ transition-delay:.14s; }
-  .services-list .service-row:nth-child(4){ transition-delay:.21s; }
-  .services-list .service-row:nth-child(5){ transition-delay:.28s; }
-  .services-list .service-row:nth-child(6){ transition-delay:.35s; }
-  .services-list .service-row:nth-child(7){ transition-delay:.42s; }
-
-  .stats-row .stat:nth-child(1){ transition-delay:0s; }
-  .stats-row .stat:nth-child(2){ transition-delay:.1s; }
-  .stats-row .stat:nth-child(3){ transition-delay:.2s; }
-
-  .steps .step:nth-child(1){ transition-delay:0s; }
-  .steps .step:nth-child(2){ transition-delay:.15s; }
-  .steps .step:nth-child(3){ transition-delay:.3s; }
-
+  /* entrada suave ao rolar (só com JS) */
+  .js .rv{ opacity:0; transform:translateY(24px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+  .js .rv.on{ opacity:1; transform:none; }
   @media (prefers-reduced-motion: reduce){
-    .reveal, .reveal-left, .reveal-right, .reveal-big{
-      opacity:1 !important; transform:none !important; transition:none !important;
-    }
     html{ scroll-behavior:auto; }
-    #heroImg{ transform:none !important; }
+    .js .rv{ opacity:1; transform:none; transition:none; }
+    .marquee-track{ animation:none !important; }
   }
 
   /* =========================================================
      HEADER
   ========================================================= */
-  .site-header{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    padding:18px 0;
-    background:transparent;
-    transition:background-color .35s var(--ease), padding .35s var(--ease), box-shadow .35s var(--ease);
+  .header{
+    position:fixed; inset:0 0 auto 0; z-index:100; color:#fff;
+    transition:background-color .3s var(--ease);
   }
-  .site-header.scrolled{
-    background:rgba(20,24,28,.94);
-    padding:12px 0;
-    box-shadow:0 6px 24px rgba(0,0,0,.25);
+  .header.solid{ background:var(--black); }
+  .header .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; gap:24px; }
+  .logo{
+    font-family:var(--display); font-weight:900; font-size:1.7rem; text-transform:none;
+    letter-spacing:.01em; text-decoration:none; line-height:1;
   }
-  .site-header .container{ display:flex; align-items:center; justify-content:space-between; gap:20px; }
-  .logo-mark{ font-size:1.45rem; text-decoration:none; }
-  .logo-mark .brand{ color:var(--white); }
-  .logo-mark .aut{ color:#FF3B3B; }
-  .logo-mark .par{ color:#6FA1FF; }
-
-  .nav-links{ display:flex; align-items:center; gap:32px; list-style:none; margin:0; padding:0; }
-  .nav-links a{
-    text-decoration:none; color:rgba(255,255,255,.85); font-size:.95rem; font-weight:500;
-    position:relative; padding:4px 0;
+  .header.solid .logo .a{ color:var(--red); }
+  .header.solid .logo .p{ color:var(--blue-light); }
+  .header.solid .header-right .pill{ background:#fff; color:var(--ink); }
+  .nav{ display:flex; gap:34px; list-style:none; margin:0; padding:0; }
+  .nav a{
+    text-decoration:none; font-size:.74rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase;
+    opacity:.9;
   }
-  .nav-links a::after{
-    content:''; position:absolute; left:0; bottom:0; width:0; height:2px;
-    background:var(--amber); transition:width .3s var(--ease);
-  }
-  .nav-links a:hover::after{ width:100%; }
-  .nav-cta{ display:flex; align-items:center; gap:18px; }
-  .nav-cta .btn{ padding:10px 20px; font-size:.88rem; }
-
-  .nav-toggle{
-    display:none; background:none; border:0; width:34px; height:28px; position:relative; cursor:pointer;
-  }
-  .nav-toggle span{
-    position:absolute; left:0; right:0; height:2px; background:#fff; transition:transform .3s var(--ease), opacity .3s var(--ease);
-  }
-  .nav-toggle span:nth-child(1){ top:2px; }
-  .nav-toggle span:nth-child(2){ top:13px; }
-  .nav-toggle span:nth-child(3){ top:24px; }
-  .nav-toggle.open span:nth-child(1){ transform:translateY(11px) rotate(45deg); }
-  .nav-toggle.open span:nth-child(2){ opacity:0; }
-  .nav-toggle.open span:nth-child(3){ transform:translateY(-11px) rotate(-45deg); }
+  .nav a:hover{ opacity:1; text-decoration:underline; text-underline-offset:5px; }
+  .header-right{ display:flex; align-items:center; gap:22px; }
+  .header-tel{ font-size:.82rem; font-weight:600; text-decoration:none; opacity:.9; }
+  .header-tel:hover{ opacity:1; }
+  .burger{ display:none; background:none; border:0; color:#fff; padding:6px; cursor:pointer; }
+  .burger span{ display:block; width:24px; height:2px; background:currentColor; margin:5px 0; transition:transform .3s var(--ease), opacity .3s; }
+  .burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
 
   /* =========================================================
-     HERO
+     HERO (vermelho chapado)
   ========================================================= */
   .hero{
-    position:relative; min-height:100vh; display:flex; align-items:flex-end;
-    overflow:hidden; background:var(--ink);
+    position:relative; overflow:hidden;
+    background:var(--red); color:#fff; min-height:100vh; min-height:100svh;
+    display:flex; align-items:flex-end; padding:130px 0 64px;
   }
-  .hero-media{ position:absolute; inset:0; overflow:hidden; }
-  .hero-media img{
-    width:100%; height:130%; object-fit:cover; position:absolute; top:-10%; left:0;
-    filter:saturate(1.05) contrast(1.03);
+  /* foto real à direita; o título encosta nela */
+  .hero-photo{
+    position:absolute; bottom:0; top:96px;
+    right:max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+    width:min(29vw, 440px); border-radius:18px 18px 0 0; overflow:hidden; margin:0;
+    background:#7a0a12;
   }
-  .hero-media::after{
-    content:''; position:absolute; inset:0;
-    background:
-      linear-gradient(0deg, rgba(14,17,20,.94) 0%, rgba(14,17,20,.75) 32%, rgba(11,20,40,.45) 62%, rgba(11,20,40,.35) 100%);
+  .hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 35%; filter:brightness(.9); }
+  .hero .wrap{ width:100%; position:relative; z-index:2; }
+  .hero-copy{ max-width:calc(100% - min(29vw, 440px) - 48px); }
+  .hero h1{ font-size:clamp(3rem, min(6.4vw, 12.5vh), 7.4rem); text-wrap:balance; }
+  .hero .tag{ color:#fff; }
+  .hero .tag::before{ background:var(--black); }
+  .hero-side{ display:flex; flex-wrap:wrap; align-items:center; gap:20px 32px; margin-top:36px; max-width:640px; }
+  .hero-side p{ flex:1 1 300px; font-size:1rem; line-height:1.5; margin:0; }
+  @media (max-width: 980px){
+    .hero{ display:block; padding:92px 0 64px; min-height:0; }
+    .hero-photo{ position:relative; top:auto; right:auto; width:auto; height:48vh; margin:0 var(--pad) 36px; border-radius:16px; }
+    .hero-side{ max-width:none; }
+    .hero-copy{ max-width:none; }
   }
-  .hero-content{ position:relative; z-index:2; width:100%; padding-block:180px 64px; }
-  .hero-locator{
-    color:rgba(255,255,255,.78); font-size:.95rem; margin-bottom:22px; max-width:40ch;
-  }
-  .hero-wordmark{
-    font-size:clamp(2.6rem, 8vw, 5rem); line-height:.95; margin-bottom:22px;
-  }
-  .hero-wordmark .aut{ color:#FF3B3B; }
-  .hero-wordmark .par{ color:#6FA1FF; }
-  .hero h1{
-    color:#fff; font-size:clamp(1.7rem, 3.6vw, 2.7rem); max-width:18ch; margin-bottom:20px;
-  }
-  .hero h2{
-    color:#fff; font-size:clamp(1.4rem, 2.8vw, 2rem); font-weight:500; max-width:20ch; margin-bottom:20px;
-  }
-  .hero-sub{ color:rgba(255,255,255,.82); max-width:52ch; font-size:1.05rem; margin-bottom:34px; }
-  .hero-actions{ display:flex; flex-wrap:wrap; gap:16px; margin-bottom:56px; }
-
-  .stats-row{ display:flex; flex-wrap:wrap; gap:0; border-top:1px solid rgba(255,255,255,.18); padding-top:28px; }
-  .stat{ flex:1 1 200px; padding-right:28px; }
-  .stat .num{ font-family:var(--font-display); font-size:2.1rem; color:#fff; line-height:1; margin-bottom:6px; }
-  .stat .label{ color:rgba(255,255,255,.68); font-size:.88rem; max-width:26ch; }
 
   /* =========================================================
-     ABOUT
+     SOBRE (vermelho escuro)
   ========================================================= */
-  .about{ padding:120px 0; background:var(--paper); overflow:hidden; }
-  .about .container{ display:grid; grid-template-columns:1.05fr .95fr; gap:72px; align-items:center; }
-  .about-copy h2{ font-size:clamp(1.9rem, 3.6vw, 2.6rem); max-width:14ch; color:var(--ink); }
-  .about-copy .lede{ font-size:1.08rem; color:var(--ink-soft); }
-  .about-facts{ display:flex; flex-direction:column; gap:14px; margin-top:28px; padding-top:24px; border-top:1px solid rgba(20,24,28,.14); }
-  .about-facts .fact{ display:flex; gap:14px; font-size:.94rem; color:var(--steel); }
-  .about-facts .fact b{ color:var(--ink); font-weight:600; min-width:180px; }
-
-  .about-media{ position:relative; }
-  .about-media .frame{
-    position:relative; border-radius:var(--radius); overflow:hidden;
-    box-shadow:0 30px 60px -20px rgba(20,24,28,.35);
+  .about{ background:var(--red-deep); color:#fff; padding:120px 0; }
+  .about .tag::before{ background:var(--black); }
+  .about h2{ font-size:clamp(2.3rem, 5.6vw, 5rem); max-width:16ch; }
+  .about-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:32px; margin-top:56px; }
+  .about-row p{ max-width:52ch; font-size:1.08rem; line-height:1.55; margin:0; color:rgba(255,255,255,.88); }
+  .facts{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;
+    margin-top:72px; padding-top:28px; border-top:1px solid rgba(255,255,255,.25);
   }
-  .about-media img{ width:100%; height:520px; object-fit:cover; }
-  .about-media .float-card{
-    position:absolute; left:-40px; bottom:-40px; width:230px;
-    background:var(--white); padding:22px 22px 20px; border-radius:var(--radius);
-    box-shadow:0 24px 48px -16px rgba(20,24,28,.35);
-    border-left:5px solid var(--red);
-  }
-  .about-media .float-card .big-num{
-    font-family:var(--font-display); font-size:3.1rem; color:var(--ink); line-height:1;
-  }
-  .about-media .float-card .big-num span{ color:var(--red); }
-  .about-media .float-card p{ margin:8px 0 0; font-size:.85rem; color:var(--steel); }
-  .about-media .thumb{
-    position:absolute; right:-32px; top:-32px; width:150px; height:110px;
-    border-radius:var(--radius); overflow:hidden; border:5px solid var(--paper);
-    box-shadow:0 18px 36px -12px rgba(20,24,28,.4);
-  }
-  .about-media .thumb img{ width:100%; height:100%; object-fit:cover; }
+  .facts dt{ font-size:.7rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; opacity:.65; margin-bottom:6px; }
+  .facts dd{ margin:0; font-size:.95rem; }
 
   /* =========================================================
-     SERVICES
+     TRABALHO (preto, fotos reais)
   ========================================================= */
-  .services{ padding:120px 0; background:var(--paper-2); }
-  .services-head{ display:grid; grid-template-columns:1.1fr .9fr; gap:60px; margin-bottom:64px; align-items:end; }
-  .services-head h2{ font-size:clamp(1.9rem, 3.6vw, 2.6rem); max-width:14ch; }
-  .services-head p{ font-size:1.02rem; }
-
-  .services-list{ border-top:1px solid rgba(20,24,28,.16); }
-  .service-row{
-    display:grid; grid-template-columns:64px 1fr; gap:26px;
-    padding:30px 0; border-bottom:1px solid rgba(20,24,28,.16);
-    align-items:flex-start;
-  }
-  .service-icon{
-    width:56px; height:56px; border-radius:var(--radius);
-    display:flex; align-items:center; justify-content:center;
-    color:#fff; flex-shrink:0;
-  }
-  .service-icon.c-red{ background:var(--red); }
-  .service-icon.c-blue{ background:var(--blue); }
-  .service-icon svg{ width:26px; height:26px; }
-  .service-row h3{ font-size:1.18rem; margin-bottom:6px; color:var(--ink); }
-  .service-row p{ margin:0; font-size:.96rem; }
-  .service-tag{
-    display:inline-block; margin-top:10px; font-size:.78rem; font-weight:600;
-    color:var(--red); background:rgba(214,40,57,.09); padding:3px 10px; border-radius:2px;
-  }
+  .work{ background:var(--black); color:#fff; padding:120px 0; }
+  .sec-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:56px; }
+  .sec-head h2{ font-size:clamp(2.6rem, 6vw, 5rem); }
+  .work-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; }
+  .card-img{ border-radius:16px; overflow:hidden; aspect-ratio:3/4; background:#1a1a1a; }
+  .card-img img{ width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease); }
+  .card:hover .card-img img{ transform:scale(1.04); }
+  .card-meta{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-top:18px; }
+  .card-meta h3{ font-size:1.7rem; }
+  .card-meta span{ font-size:.7rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; opacity:.75; white-space:nowrap; }
+  .card p{ margin:10px 0 0; font-size:.95rem; color:rgba(255,255,255,.75); }
 
   /* =========================================================
-     GALERIA DE TRABALHO
+     SERVIÇOS (marrom bem escuro, lista numerada)
   ========================================================= */
-  .work-gallery{ padding:0 0 120px; background:var(--paper-2); }
-  .gallery-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
-  .gallery-card{ position:relative; border-radius:var(--radius); overflow:hidden; box-shadow:0 20px 40px -20px rgba(20,24,28,.3); }
-  .gallery-card img{ width:100%; height:340px; object-fit:cover; transition:transform .5s var(--ease); }
-  .gallery-card:hover img{ transform:scale(1.06); }
-  .gallery-card::after{
-    content:''; position:absolute; inset:0;
-    background:linear-gradient(0deg, rgba(14,17,20,.88) 0%, rgba(14,17,20,.1) 55%, rgba(14,17,20,0) 100%);
+  .services{ background:var(--maroon); color:#F4E9E6; padding:120px 0 100px; }
+  .services .tag::before{ background:var(--red); }
+  .services h2{ font-size:clamp(2.6rem, 6vw, 5rem); max-width:14ch; margin-bottom:64px; }
+  .svc{ list-style:none; margin:0; padding:0; border-top:1px solid rgba(255,255,255,.14); }
+  .svc li{
+    display:grid; grid-template-columns:70px 1fr minmax(260px, 420px); gap:24px; align-items:start;
+    padding:28px 0; border-bottom:1px solid rgba(255,255,255,.14);
   }
-  .gallery-card .cap{ position:absolute; left:20px; right:20px; bottom:18px; z-index:2; color:#fff; }
-  .gallery-card .cap .k{ font-size:.78rem; font-weight:600; color:var(--amber); display:block; margin-bottom:4px; }
-  .gallery-card .cap .v{ font-family:var(--font-display); font-size:1.1rem; }
-  @media (max-width:980px){ .gallery-grid{ grid-template-columns:1fr 1fr; } }
-  @media (max-width:640px){ .gallery-grid{ grid-template-columns:1fr; } .gallery-card img{ height:260px; } }
+  .svc .n{ font-size:.74rem; font-weight:600; letter-spacing:.06em; opacity:.6; padding-top:8px; }
+  .svc h3{ font-size:clamp(1.6rem, 2.8vw, 2.3rem); transition:color .25s var(--ease); }
+  .svc li:hover h3{ color:#fff; }
+  .svc li:hover .n{ color:var(--red); opacity:1; }
+  .svc p{ margin:0; font-size:.96rem; color:rgba(244,233,230,.72); }
+  .svc .extra{ display:block; margin-top:8px; font-size:.7rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#FF6B74; }
 
   /* =========================================================
-     DIFERENCIAL
+     FAIXA CORRENDO
   ========================================================= */
-  .differential{
-    position:relative; padding:150px 0 130px; color:#fff; overflow:hidden;
-    background:var(--ink);
-    clip-path:polygon(0 4%, 100% 0, 100% 96%, 0 100%);
-    margin:-40px 0;
+  .marquee{ background:var(--black); color:#fff; overflow:hidden; padding:26px 0; border-block:1px solid #1d1d1d; }
+  .marquee-track{ display:flex; width:max-content; animation:slide 38s linear infinite; }
+  .marquee:hover .marquee-track{ animation-play-state:paused; }
+  .marquee-track span{
+    font-family:var(--display); font-weight:800; text-transform:uppercase;
+    font-size:clamp(2.2rem, 5vw, 4.2rem); line-height:1; padding:0 28px; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:56px;
   }
-  .differential-media{ position:absolute; inset:0; }
-  .differential-media img{ width:100%; height:100%; object-fit:cover; opacity:.28; }
-  .differential-media::after{
-    content:''; position:absolute; inset:0;
-    background:linear-gradient(120deg, rgba(11,47,107,.92) 0%, rgba(20,24,28,.95) 55%, rgba(168,31,45,.55) 130%);
+  .marquee-track span::after{
+    content:''; width:18px; height:18px; border-radius:3px; flex:0 0 18px;
+    background:linear-gradient(90deg, var(--red) 50%, var(--blue-light) 50%);
   }
-  .differential .container{ position:relative; z-index:2; }
-  .differential-top{ max-width:900px; margin-bottom:56px; }
-  .differential h2{
-    font-size:clamp(2rem, 4.6vw, 3.4rem); color:#fff; line-height:1.12; max-width:18ch;
-  }
-  .differential-lede{ color:rgba(255,255,255,.8); font-size:1.08rem; max-width:60ch; margin-top:20px; }
-
-  .differential-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:start; }
-
-  .steps{ display:flex; flex-direction:column; gap:0; }
-  .step{ display:grid; grid-template-columns:48px 1fr; gap:20px; padding:22px 0; border-top:1px solid rgba(255,255,255,.16); }
-  .step:last-child{ border-bottom:1px solid rgba(255,255,255,.16); }
-  .step-icon{
-    width:44px; height:44px; border-radius:50%; border:1.5px solid rgba(255,255,255,.4);
-    display:flex; align-items:center; justify-content:center; color:var(--amber);
-  }
-  .step-icon svg{ width:22px; height:22px; }
-  .step h4{ color:#fff; font-size:1.02rem; margin-bottom:6px; }
-  .step p{ color:rgba(255,255,255,.72); font-size:.92rem; margin:0; }
-
-  .pricing-note{
-    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18);
-    border-radius:var(--radius); padding:30px 28px; backdrop-filter:blur(2px);
-  }
-  .pricing-note .label{ color:var(--amber); font-size:.85rem; font-weight:600; margin-bottom:10px; display:block; }
-  .pricing-note p{ color:rgba(255,255,255,.85); font-size:1rem; margin-bottom:22px; }
-  .pricing-note .btn{ width:100%; }
-
-  /* CTA band */
-  .cta-band{ position:relative; padding:90px 0; overflow:hidden; }
-  .cta-band img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .cta-band::after{ content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(14,17,20,.92) 15%, rgba(14,17,20,.55) 100%); }
-  .cta-band .container{ position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; }
-  .cta-band h3{ color:#fff; font-size:clamp(1.4rem,3vw,2rem); max-width:20ch; margin:0; }
+  @keyframes slide{ to{ transform:translateX(-50%); } }
 
   /* =========================================================
-     CONTACT
+     NÚMEROS (vermelho)
   ========================================================= */
-  .contact{ padding:120px 0; background:var(--paper); }
-  .contact-head{ max-width:640px; margin-bottom:64px; }
-  .contact-head h2{ font-size:clamp(1.9rem, 3.6vw, 2.6rem); }
-  .contact-grid{ display:grid; grid-template-columns:1fr .8fr; gap:60px; align-items:start; }
-
-  .form-row{ margin-bottom:20px; }
-  .form-row label{ display:block; font-size:.88rem; font-weight:600; color:var(--ink); margin-bottom:8px; }
-  .form-row input, .form-row textarea{
-    width:100%; padding:14px 16px; font-family:var(--font-body); font-size:.98rem;
-    border:1.5px solid rgba(20,24,28,.22); border-radius:var(--radius); background:#fff; color:var(--ink);
-    transition:border-color .25s var(--ease), box-shadow .25s var(--ease);
-  }
-  .form-row input:focus, .form-row textarea:focus{
-    outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(18,69,156,.14);
-  }
-  .form-row textarea{ resize:vertical; min-height:130px; }
-  .form-two{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-
-  #formSuccess{
-    display:none; background:#fff; border-left:5px solid var(--blue); border-radius:var(--radius);
-    padding:32px; box-shadow:0 20px 40px -18px rgba(20,24,28,.25);
-  }
-  #formSuccess h3{ margin-bottom:10px; color:var(--ink); }
-  #formSuccess p{ margin:0; }
-
-  .info-panel{
-    background:var(--ink); color:#fff; padding:40px 34px; border-radius:var(--radius);
-    border-top:5px solid var(--red);
-  }
-  .info-panel h3{ color:#fff; font-size:1.15rem; margin-bottom:24px; }
-  .info-item{ display:flex; gap:16px; padding:16px 0; border-top:1px solid rgba(255,255,255,.14); }
-  .info-item:first-of-type{ border-top:none; padding-top:0; }
-  .info-item .ic{ width:24px; height:24px; flex-shrink:0; color:var(--amber); }
-  .info-item .ic svg{ width:100%; height:100%; }
-  .info-item .t{ font-size:.78rem; color:rgba(255,255,255,.55); margin-bottom:3px; }
-  .info-item .v{ font-size:.96rem; color:#fff; }
-  .info-legal{ margin-top:28px; padding-top:20px; border-top:1px solid rgba(255,255,255,.14); font-size:.82rem; color:rgba(255,255,255,.55); line-height:1.6; }
+  .numbers{ background:var(--red); color:#fff; padding:110px 0; }
+  .numbers .tag::before{ background:var(--black); }
+  .num-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:40px; margin-top:20px; }
+  .num-grid .big{ font-family:var(--display); font-weight:900; font-size:clamp(4.5rem, 11vw, 9rem); line-height:.85; }
+  .num-grid p{ margin:16px 0 0; max-width:24ch; font-size:1rem; }
 
   /* =========================================================
-     FOOTER
+     MONITORAMENTO (azul)
   ========================================================= */
-  footer{ background:var(--ink); color:rgba(255,255,255,.7); padding:64px 0 28px; }
-  .footer-top{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:48px; padding-bottom:44px; border-bottom:1px solid rgba(255,255,255,.14); }
-  footer .logo-mark .brand{ font-size:1.5rem; }
-  .footer-tagline{ margin-top:14px; font-size:.92rem; max-width:32ch; color:rgba(255,255,255,.6); }
-  .footer-col h4{ color:#fff; font-size:.92rem; margin-bottom:18px; }
-  .footer-col ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
-  .footer-col a{ text-decoration:none; color:rgba(255,255,255,.62); font-size:.92rem; }
-  .footer-col a:hover{ color:#fff; }
-  .footer-bottom{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:24px; font-size:.82rem; color:rgba(255,255,255,.45); }
+  .monitor{ background:var(--blue); color:#fff; padding:120px 0; }
+  .monitor .tag::before{ background:var(--red); }
+  .monitor h2{ font-size:clamp(2.4rem, 5.6vw, 4.8rem); max-width:17ch; }
+  .monitor-lede{ max-width:58ch; font-size:1.08rem; margin:32px 0 0; color:rgba(255,255,255,.88); }
+  .steps{ display:grid; grid-template-columns:repeat(3, 1fr); gap:0; margin-top:72px; border-top:1px solid rgba(255,255,255,.3); }
+  .step{ padding:28px 28px 0 0; }
+  .step + .step{ padding-left:28px; border-left:1px solid rgba(255,255,255,.3); }
+  .step .n{ font-size:.74rem; font-weight:600; letter-spacing:.06em; opacity:.7; }
+  .step h3{ font-size:1.9rem; margin:14px 0 12px; }
+  .step p{ margin:0; font-size:.95rem; color:rgba(255,255,255,.82); }
+  .price{
+    margin-top:72px; background:#fff; color:var(--ink); border-radius:16px;
+    padding:36px 40px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .price .tag{ color:var(--blue); margin-bottom:10px; }
+  .price p{ margin:0; max-width:60ch; font-size:1.02rem; }
 
   /* =========================================================
-     RESPONSIVE
+     PERGUNTAS (claro)
+  ========================================================= */
+  .faq{ background:var(--paper); color:var(--ink); padding:120px 0; }
+  .faq .tag::before{ background:var(--red); }
+  .faq-grid{ display:grid; grid-template-columns:.8fr 1.2fr; gap:64px; }
+  .faq h2{ font-size:clamp(2.8rem, 6vw, 5rem); }
+  .faq details{ border-bottom:1px solid rgba(17,17,17,.15); }
+  .faq details:first-child{ border-top:1px solid rgba(17,17,17,.15); }
+  .faq summary{
+    list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:24px;
+    padding:24px 0; font-family:var(--display); font-weight:800; text-transform:uppercase;
+    font-size:clamp(1.3rem, 2.2vw, 1.7rem); line-height:1.05;
+  }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:'+'; font-family:var(--body); font-weight:400; font-size:1.8rem; transition:transform .3s var(--ease); }
+  .faq details[open] summary::after{ transform:rotate(45deg); }
+  .faq details p{ margin:0 0 26px; max-width:60ch; color:#444; }
+
+  /* =========================================================
+     CONTATO (claro)
+  ========================================================= */
+  .contact{ background:var(--paper); color:var(--ink); padding:20px 0 120px; }
+  .contact-box{ border-top:1px solid rgba(17,17,17,.15); padding-top:100px; }
+  .contact .tag::before{ background:var(--blue); }
+  .contact h2{ font-size:clamp(2.8rem, 7vw, 6rem); max-width:12ch; }
+  .contact-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:72px; margin-top:64px; }
+  .field{ margin-bottom:26px; }
+  .field label{ display:block; font-size:.7rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; margin-bottom:6px; color:#555; }
+  .field input, .field textarea{
+    width:100%; border:0; border-bottom:1.5px solid rgba(17,17,17,.3); background:transparent;
+    padding:10px 0 12px; font-family:var(--body); font-size:1.05rem; color:var(--ink); border-radius:0;
+    transition:border-color .25s var(--ease);
+  }
+  .field input:focus, .field textarea:focus{ outline:none; border-bottom-color:var(--red); }
+  .field textarea{ resize:vertical; min-height:110px; }
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  #formSuccess{ display:none; border-left:4px solid var(--red); padding:8px 0 8px 22px; }
+  #formSuccess h3{ font-size:2rem; margin-bottom:10px; }
+  #formSuccess p{ margin:0; color:#444; }
+
+  .info{ display:flex; flex-direction:column; }
+  .info-item{ padding:20px 0; border-bottom:1px solid rgba(17,17,17,.15); }
+  .info-item:first-child{ padding-top:0; }
+  .info-item .k{ font-size:.7rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#666; margin-bottom:4px; }
+  .info-item .v{ font-size:1.12rem; font-weight:500; }
+  .info-item .v a{ text-decoration:none; }
+  .info-item .v a:hover{ text-decoration:underline; text-underline-offset:4px; }
+  .map{ margin-top:80px; border-radius:16px; overflow:hidden; line-height:0; }
+  .map iframe{ width:100%; height:360px; border:0; filter:grayscale(1) contrast(1.05); transition:filter .5s var(--ease); }
+  .map:hover iframe{ filter:none; }
+
+  /* =========================================================
+     RODAPÉ (preto, logo gigante)
+  ========================================================= */
+  .footer{ background:var(--black); color:#fff; padding:110px 0 0; overflow:hidden; }
+  .footer-top{ display:grid; grid-template-columns:1.2fr 1fr; gap:56px; }
+  .footer h2{ font-size:clamp(2.6rem, 5.6vw, 4.6rem); max-width:13ch; margin-bottom:32px; }
+  .footer-cols{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; }
+  .footer-cols h4{ margin:0 0 16px; font-size:.7rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; opacity:.55; }
+  .footer-cols ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; font-size:.94rem; }
+  .footer-cols a{ text-decoration:none; opacity:.85; }
+  .footer-cols a:hover{ opacity:1; text-decoration:underline; text-underline-offset:4px; }
+  .giant{
+    font-family:var(--display); font-weight:900; line-height:.78; letter-spacing:-.01em;
+    font-size:28vw; margin:80px 0 24px; white-space:nowrap; text-align:center;
+    user-select:none;
+  }
+  .giant .a{ color:var(--red); }
+  .giant .p{ color:var(--blue-light); }
+  .legal{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+    padding:22px 0 28px; border-top:1px solid #222; font-size:.78rem; color:rgba(255,255,255,.5);
+  }
+
+  /* WhatsApp flutuante */
+  .wa-float{
+    position:fixed; right:20px; bottom:20px; z-index:90;
+    width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:#25D366; color:#fff; box-shadow:0 8px 24px rgba(0,0,0,.28);
+    transition:transform .25s var(--ease);
+  }
+  .wa-float:hover{ transform:translateY(-3px); }
+  .wa-float svg{ width:27px; height:27px; }
+
+  /* =========================================================
+     RESPONSIVO
   ========================================================= */
   @media (max-width: 980px){
-    .about .container, .services-head, .differential-grid, .contact-grid{ grid-template-columns:1fr; }
-    .about-media{ margin-top:70px; }
-    .about-media .thumb{ display:none; }
-    .about-media .float-card{ left:16px; }
-    .footer-top{ grid-template-columns:1fr; gap:36px; }
+    .faq-grid, .contact-grid, .footer-top{ grid-template-columns:1fr; }
+    .facts{ grid-template-columns:1fr 1fr; }
+    .work-grid{ grid-template-columns:1fr 1fr; }
+    .svc li{ grid-template-columns:50px 1fr; }
+    .svc li p{ grid-column:2; }
+    .steps{ grid-template-columns:1fr; }
+    .step, .step + .step{ padding:28px 0; border-left:0; border-bottom:1px solid rgba(255,255,255,.3); }
   }
-
   @media (max-width: 760px){
-    .nav-links, .nav-cta .btn, .nav-tel{ display:none; }
-    .nav-toggle{ display:block; }
-    .site-header.nav-open{ background:rgba(20,24,28,.98); padding-bottom:18px; }
-    .site-header.nav-open .nav-links{
-      display:flex; flex-direction:column; align-items:flex-start; gap:18px;
-      width:100%; margin-top:22px; padding-top:22px; border-top:1px solid rgba(255,255,255,.14);
+    .nav, .header-tel, .header-right .pill{ display:none; }
+    .burger{ display:block; }
+    .header.open{ background:var(--black); }
+    .header.open .wrap{ flex-wrap:wrap; height:auto; padding-block:18px; }
+    .header.open .nav{
+      display:flex; flex-direction:column; gap:20px; order:3; width:100%;
+      padding:24px 0 8px; border-top:1px solid #222;
     }
-    .site-header.nav-open .nav-cta{ margin-top:18px; width:100%; gap:14px; }
-    .site-header.nav-open .nav-cta .btn{ display:flex; flex:1; }
-    .site-header.nav-open .nav-tel{ display:block; }
-    .hero-content{ padding-top:150px; }
-    .stats-row{ flex-direction:column; gap:20px; }
-    .about, .services, .contact{ padding:80px 0; }
-    .differential{ padding:100px 0 90px; }
-    .form-two{ grid-template-columns:1fr; }
-    .cta-band .container{ flex-direction:column; align-items:flex-start; }
-    .service-row{ grid-template-columns:48px 1fr; }
+    .header.open .nav a{ font-size:.9rem; }
+    .work-grid, .num-grid, .two, .facts{ grid-template-columns:1fr; }
+    .about, .work, .services, .monitor, .faq, .numbers{ padding:84px 0; }
+    .contact{ padding-bottom:84px; }
+    .contact-box{ padding-top:70px; }
+    .price{ padding:28px 24px; }
+    .footer{ padding-top:84px; }
+    .footer-cols{ grid-template-columns:1fr 1fr; }
+    .footer-cols a[href^="tel"], .footer-cols a[href*="wa.me"]{ white-space:nowrap; }
+    .svc li{ grid-template-columns:34px 1fr; gap:14px; }
   }
 </style>
 </head>
 <body>
 
-<div class="split-bar"></div>
+<!-- Ícones usados várias vezes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.02 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></symbol>
+</svg>
 
 <!-- =========================================================
      HEADER
 ========================================================= -->
-<header class="site-header" id="siteHeader">
-  <div class="container">
-    <a href="#top" class="logo-mark"><span class="brand"><span class="aut">Aut</span><span class="par">Par</span></span></a>
+<header class="header" id="header">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="AutPar, início"><span class="a">Aut</span><span class="p">Par</span></a>
 
-    <ul class="nav-links">
+    <ul class="nav" id="nav">
       <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#trabalho">Trabalho</a></li>
       <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#diferencial">Monitoramento</a></li>
+      <li><a href="#monitoramento">Monitoramento</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
 
-    <div class="nav-cta">
-      <a class="nav-tel" href="tel:+554332532648">(43) 3253-2648</a>
-      <a class="btn btn-outline-light" href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+    <div class="header-right">
+      <a class="header-tel" href="tel:+554332532648">(43) 3253-2648</a>
+      <a class="pill" href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp <svg><use href="#i-arrow"/></svg></a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
+
+<main>
 
 <!-- =========================================================
      HERO
 ========================================================= -->
 <section class="hero" id="top">
-  <div class="hero-media">
-    <img id="heroImg" src="https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?auto=format&fit=crop&w=1920&q=80" alt="Interior de fábrica industrial com maquinário de grande porte">
-  </div>
-  <div class="hero-content container">
-    <p class="hero-locator reveal">Cambé, PR. Atendendo a indústria da região de Londrina desde 25 de janeiro de 2008.</p>
-    <h1 class="hero-wordmark reveal"><span class="aut">Aut</span><span class="par">Par</span></h1>
-    <h2 class="reveal">Automação industrial e painéis elétricos que mantêm a sua produção de pé.</h2>
-    <p class="hero-sub reveal">Painéis elétricos, CLPs, IHMs e servo acionamentos: instalamos, mantemos e agora também monitoramos os equipamentos da sua fábrica, com atendimento direto de quem conhece a sua linha, sem intermediário.</p>
-    <div class="hero-actions reveal">
-      <a href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn btn-primary">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.02 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
-        Chamar no WhatsApp
-      </a>
-      <a href="#servicos" class="btn btn-outline-light">Conhecer os serviços</a>
-    </div>
-
-    <div class="stats-row">
-      <div class="stat reveal"><div class="num">18 anos</div><div class="label">de atuação contínua na indústria da região</div></div>
-      <div class="stat reveal"><div class="num">2008</div><div class="label">ano de fundação, em Cambé, PR</div></div>
-      <div class="stat reveal"><div class="num">7</div><div class="label">serviços técnicos registrados, mais o novo monitoramento remoto</div></div>
+  <figure class="hero-photo">
+    <img src="images/etapa3-componentes-automacao.webp" width="760" height="1013" fetchpriority="high" alt="Painel de automação montado pela AutPar, com CLP e componentes ligados">
+  </figure>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div>
+        <span class="tag rv">Cambé, PR · desde 2008</span>
+        <h1 class="display rv">Automação que mantém a sua produção de pé.</h1>
+      </div>
+      <div class="hero-side rv">
+        <p>Painéis elétricos, CLPs, IHMs e servo acionamentos. A AutPar instala, mantém e agora também monitora os equipamentos da sua fábrica, falando direto com quem conhece a sua linha.</p>
+        <a class="pill" href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Chamar no WhatsApp <svg><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -523,30 +471,51 @@
      SOBRE
 ========================================================= -->
 <section class="about" id="sobre">
-  <div class="container">
-    <div class="about-copy">
-      <span class="eyebrow reveal">Quem cuida da sua máquina</span>
-      <h2 class="reveal">Uma micro empresa que virou referência técnica em Cambé</h2>
-      <p class="lede reveal">A AutPar nasceu para resolver um problema simples: indústrias da região de Londrina precisavam de uma empresa próxima, que instalasse e mantivesse seus painéis e equipamentos com agilidade, sem depender de fornecedores de fora ou de prazos longos.</p>
-      <p class="reveal">Dezoito anos depois, continuamos micro empresa por escolha. Isso significa atendimento direto: quem atende o telefone é quem conhece o seu equipamento. Trabalhamos com instalação, automação industrial, montagem e manutenção de painéis elétricos (CLPs, IHMs e servo acionamentos), instalações hidráulicas e capacitação técnica. Muitas vezes, a mesma equipe que instala o seu painel é quem cuida dele depois.</p>
+  <div class="wrap">
+    <span class="tag rv">Quem somos</span>
+    <h2 class="display rv">Micro empresa por escolha. Quem atende o telefone conhece a sua máquina.</h2>
+    <div class="about-row">
+      <p class="rv">A AutPar nasceu para resolver um problema simples: as indústrias da região de Londrina precisavam de alguém por perto, que instalasse e mantivesse painéis e equipamentos sem depender de fornecedor de fora nem de prazo longo. <span data-anos-extenso>Dezoito</span> anos depois, muitas vezes a mesma equipe que instala o seu painel é quem cuida dele depois.</p>
+      <a class="pill rv" href="#contato">Falar com um técnico <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <dl class="facts rv">
+      <div><dt>Razão social</dt><dd>Aut-Par Fabricação de Máquinas e Equipamentos Ltda</dd></div>
+      <div><dt>CNPJ</dt><dd>09.333.505/0001-42</dd></div>
+      <div><dt>Endereço</dt><dd>Rua Paranaguá, 121, Jardim Ana Eliza, Cambé, PR</dd></div>
+      <div><dt>Atividade principal</dt><dd>Instalação e automação de máquinas e equipamentos industriais</dd></div>
+    </dl>
+  </div>
+</section>
 
-      <div class="about-facts reveal">
-        <div class="fact"><b>Razão social</b> Aut-Par Fabricação de Máquinas e Equipamentos Ltda</div>
-        <div class="fact"><b>CNPJ</b> 09.333.505/0001-42</div>
-        <div class="fact"><b>Endereço</b> Rua Paranaguá, 121, Jardim Ana Eliza, Cambé, PR</div>
-        <div class="fact"><b>Atividade principal</b> Instalação e automação de máquinas e equipamentos industriais</div>
+<!-- =========================================================
+     TRABALHO (fotos reais)
+========================================================= -->
+<section class="work" id="trabalho">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="tag rv">Feito em Cambé</span>
+        <h2 class="display rv">Trabalho real</h2>
       </div>
+      <a class="pill pill-light rv" href="#contato">Pedir um orçamento <svg><use href="#i-arrow"/></svg></a>
     </div>
 
-    <div class="about-media reveal reveal-right">
-      <div class="frame">
-        <img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1000&q=80" alt="Engenheiro configurando painel de automação em máquina industrial">
-      </div>
-      <div class="thumb"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" alt="Montagem de placa e componentes de painel elétrico"></div>
-      <div class="float-card">
-        <div class="big-num"><span>18</span> anos</div>
-        <p>cuidando da indústria da região de Londrina, desde 25/01/2008.</p>
-      </div>
+    <div class="work-grid">
+      <article class="card rv">
+        <div class="card-img"><img src="images/etapa1-projeto-eletrico.webp" width="760" height="1013" loading="lazy" decoding="async" alt="Projeto elétrico desenhado pela AutPar"></div>
+        <div class="card-meta"><h3 class="display">Projeto elétrico</h3><span>Etapa 01</span></div>
+        <p>Antes de montar, o painel é desenhado inteiro, fio por fio.</p>
+      </article>
+      <article class="card rv">
+        <div class="card-img"><img src="images/etapa2-montagem-testes.webp" width="760" height="1013" loading="lazy" decoding="async" alt="Montagem e testes do painel elétrico na bancada da AutPar"></div>
+        <div class="card-meta"><h3 class="display">Montagem e testes</h3><span>Etapa 02</span></div>
+        <p>Montagem e teste na bancada, antes de chegar na sua fábrica.</p>
+      </article>
+      <article class="card rv">
+        <div class="card-img"><img src="images/etapa3-componentes-automacao.webp" width="760" height="1013" loading="lazy" decoding="async" alt="Painel com componentes de automação instalados pela AutPar"></div>
+        <div class="card-meta"><h3 class="display">Automação</h3><span>Etapa 03</span></div>
+        <p>Componentes instalados, ligados e prontos para produzir.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -555,206 +524,136 @@
      SERVIÇOS
 ========================================================= -->
 <section class="services" id="servicos">
-  <div class="container">
-    <div class="services-head">
-      <h2 class="reveal">O que a AutPar faz pela sua indústria</h2>
-      <p class="reveal">Sete serviços que cobrem o ciclo inteiro do seu equipamento: da instalação ao treinamento da sua equipe, passando pela manutenção do dia a dia.</p>
-    </div>
+  <div class="wrap">
+    <span class="tag rv">O que fazemos</span>
+    <h2 class="display rv">Sete serviços. Uma equipe só.</h2>
 
-    <div class="services-list">
+    <ol class="svc">
+      <li class="rv">
+        <span class="n">01</span>
+        <h3 class="display">Instalação de máquinas e equipamentos</h3>
+        <p>Do projeto à partida da máquina: equipamentos, painéis de comando e linhas de produção, com acompanhamento técnico do início ao fim.<span class="extra">Atividade principal</span></p>
+      </li>
+      <li class="rv">
+        <span class="n">02</span>
+        <h3 class="display">Manutenção elétrica industrial</h3>
+        <p>Preventiva e corretiva em painéis, motores e comandos, para reduzir paradas não programadas.<span class="extra">CLPs, IHMs e servo acionamentos</span></p>
+      </li>
+      <li class="rv">
+        <span class="n">03</span>
+        <h3 class="display">Fabricação de equipamentos elétricos</h3>
+        <p>Equipamentos e painéis elétricos projetados e fabricados sob medida para a sua linha.</p>
+      </li>
+      <li class="rv">
+        <span class="n">04</span>
+        <h3 class="display">Manutenção de máquinas e materiais elétricos</h3>
+        <p>Revisão e reparo de máquinas e componentes elétricos, prolongando a vida útil dos seus ativos.<span class="extra">Correção de fator de potência</span></p>
+      </li>
+      <li class="rv">
+        <span class="n">05</span>
+        <h3 class="display">Instalações hidráulicas</h3>
+        <p>Projeto e instalação de sistemas hidráulicos industriais, com foco em segurança e eficiência.</p>
+      </li>
+      <li class="rv">
+        <span class="n">06</span>
+        <h3 class="display">Educação profissional técnica</h3>
+        <p>Treinamento da sua equipe para operar e cuidar dos equipamentos no dia a dia, incluindo adequação à NR12.<span class="extra">NR12</span></p>
+      </li>
+      <li class="rv">
+        <span class="n">07</span>
+        <h3 class="display">Material elétrico e componentes</h3>
+        <p>Fornecimento de material elétrico e componentes eletrônicos para manutenção e obras da sua indústria.</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
-      <div class="service-row reveal">
-        <div class="service-icon c-red">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Instalação de máquinas e equipamentos industriais</h3>
-          <p>Do projeto à partida da máquina: instalamos equipamentos, painéis de comando e linhas de produção, com acompanhamento técnico do início ao fim.</p>
-          <span class="service-tag">Atividade principal</span>
-        </div>
-      </div>
+<!-- Faixa correndo -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Painéis elétricos</span><span>CLP</span><span>IHM</span><span>Servo acionamentos</span><span>NR12</span><span>Monitoramento remoto</span>
+    <span>Painéis elétricos</span><span>CLP</span><span>IHM</span><span>Servo acionamentos</span><span>NR12</span><span>Monitoramento remoto</span>
+  </div>
+</div>
 
-      <div class="service-row reveal">
-        <div class="service-icon c-blue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M13 2 4 14h6l-1 8 9-12h-6z"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Manutenção elétrica industrial</h3>
-          <p>Manutenção preventiva e corretiva em painéis, motores e comandos, para reduzir paradas não programadas.</p>
-          <span class="service-tag">CLPs, IHMs e servo acionamentos</span>
-        </div>
-      </div>
-
-      <div class="service-row reveal">
-        <div class="service-icon c-red">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="7" y="7" width="10" height="10" rx="1"/>
-            <path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Fabricação de equipamentos elétricos</h3>
-          <p>Projetamos e fabricamos equipamentos e painéis elétricos sob medida, de acordo com a necessidade específica da sua linha.</p>
-        </div>
-      </div>
-
-      <div class="service-row reveal">
-        <div class="service-icon c-blue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-            <path d="M19.4 13a7.4 7.4 0 0 0 .1-2l2-1.4-2-3.4-2.3.6a7.6 7.6 0 0 0-1.7-1L15 3h-6l-.5 2.4a7.6 7.6 0 0 0-1.7 1l-2.3-.6-2 3.4 2 1.4a7.4 7.4 0 0 0 0 2l-2 1.4 2 3.4 2.3-.6a7.6 7.6 0 0 0 1.7 1L9 21h6l.5-2.4a7.6 7.6 0 0 0 1.7-1l2.3.6 2-3.4-2-1.4Z"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Manutenção de máquinas e materiais elétricos</h3>
-          <p>Revisão, correção de fator de potência e reparo de máquinas e componentes elétricos, prolongando a vida útil dos seus ativos.</p>
-          <span class="service-tag">Correção de fator de potência</span>
-        </div>
-      </div>
-
-      <div class="service-row reveal">
-        <div class="service-icon c-red">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3s6 7.1 6 11a6 6 0 1 1-12 0c0-3.9 6-11 6-11Z"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Instalações hidráulicas</h3>
-          <p>Projeto e instalação de sistemas hidráulicos industriais, com foco em segurança e eficiência operacional.</p>
-        </div>
-      </div>
-
-      <div class="service-row reveal">
-        <div class="service-icon c-blue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3 2 8l10 5 10-5-10-5Z"/>
-            <path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>
-            <path d="M22 8v6"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Educação profissional técnica</h3>
-          <p>Treinamento e capacitação da sua equipe, incluindo adequação à Norma NR12, para operar e cuidar dos equipamentos no dia a dia da produção.</p>
-          <span class="service-tag">NR12</span>
-        </div>
-      </div>
-
-      <div class="service-row reveal">
-        <div class="service-icon c-red">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 2v6M15 2v6M7 8h10v3a5 5 0 0 1-10 0V8Z"/>
-            <path d="M12 16v3M9 22h6"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Material elétrico e componentes eletrônicos</h3>
-          <p>Fornecimento de material elétrico e componentes eletrônicos para manutenção e obras da sua indústria.</p>
-        </div>
-      </div>
-
+<!-- =========================================================
+     NÚMEROS
+========================================================= -->
+<section class="numbers">
+  <div class="wrap">
+    <span class="tag rv">Em números</span>
+    <div class="num-grid">
+      <div class="rv"><div class="big"><span data-anos>18</span></div><p>anos atendendo a indústria da região de Londrina</p></div>
+      <div class="rv"><div class="big">07</div><p>serviços técnicos, da instalação ao treinamento</p></div>
+      <div class="rv"><div class="big">24h</div><p>de monitoramento remoto dos seus equipamentos</p></div>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     GALERIA DE TRABALHO
+     MONITORAMENTO REMOTO
 ========================================================= -->
-<section class="work-gallery">
-  <div class="container">
-    <div class="gallery-grid">
-      <div class="gallery-card reveal">
-        <img src="images/etapa1-projeto-eletrico.jpg?v=4" alt="Projeto elétrico da AutPar">
-        <div class="cap"><span class="k">Etapa 1</span><span class="v">Projeto elétrico</span></div>
+<section class="monitor" id="monitoramento">
+  <div class="wrap">
+    <span class="tag rv">Novo, para quem já é cliente</span>
+    <h2 class="display rv">A gente já cuida da sua máquina. Agora avisa antes dela parar.</h2>
+    <p class="monitor-lede rv">Um sensor instalado no equipamento acompanha o funcionamento em tempo real e avisa a nossa equipe e a sua antes de uma parada não programada acontecer.</p>
+
+    <div class="steps">
+      <div class="step rv">
+        <span class="n">01</span>
+        <h3 class="display">Sensor instalado</h3>
+        <p>A instalação acontece durante uma manutenção normal, sem parar a sua produção.</p>
       </div>
-      <div class="gallery-card reveal">
-        <img src="images/etapa2-montagem-testes.jpg?v=4" alt="Montagem e testes do painel elétrico pela AutPar">
-        <div class="cap"><span class="k">Etapa 2</span><span class="v">Montagem e testes do painel</span></div>
+      <div class="step rv">
+        <span class="n">02</span>
+        <h3 class="display">Monitoramento contínuo</h3>
+        <p>O equipamento é acompanhado remotamente, dia e noite, sem depender de ronda manual.</p>
       </div>
-      <div class="gallery-card reveal">
-        <img src="images/etapa3-componentes-automacao.jpg?v=6" alt="Componentes e automação instalados pela AutPar">
-        <div class="cap"><span class="k">Etapa 3</span><span class="v">Componentes e automação</span></div>
+      <div class="step rv">
+        <span class="n">03</span>
+        <h3 class="display">Alerta antes da parada</h3>
+        <p>Ao identificar um padrão de risco, avisamos você e já planejamos a intervenção.</p>
       </div>
+    </div>
+
+    <div class="price rv">
+      <div>
+        <span class="tag">Como funciona a cobrança</span>
+        <p>Mensalidade por equipamento monitorado, sem contrato de instalação separado. Você escolhe quais máquinas entram e ajusta conforme a necessidade da produção.</p>
+      </div>
+      <a class="pill pill-red" href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20quero%20monitorar%20meus%20equipamentos." target="_blank" rel="noopener">Quero monitorar <svg><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     DIFERENCIAL: MONITORAMENTO REMOTO
+     PERGUNTAS
 ========================================================= -->
-<section class="differential" id="diferencial">
-  <div class="differential-media">
-    <img src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1600&q=80" alt="Tela de monitoramento sendo acompanhada em tempo real">
-  </div>
-  <div class="container">
-    <div class="differential-top">
-      <span class="eyebrow on-dark reveal">Novo, para quem já é cliente AutPar</span>
-      <h2 class="reveal reveal-big">A gente já cuida da sua máquina. Agora a gente avisa antes dela parar.</h2>
-      <p class="differential-lede reveal">Lançamos um serviço de monitoramento remoto para os equipamentos das indústrias que já atendemos. Um sensor instalado na máquina acompanha o funcionamento em tempo real e avisa a nossa equipe e a sua antes de uma parada não programada acontecer.</p>
+<section class="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="tag rv">Bom saber</span>
+      <h2 class="display rv">Perguntas.</h2>
     </div>
-
-    <div class="differential-grid">
-      <div class="steps">
-        <div class="step reveal">
-          <div class="step-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="7" y="7" width="10" height="10" rx="1"/>
-              <path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>
-            </svg>
-          </div>
-          <div>
-            <h4>Sensor instalado no equipamento</h4>
-            <p>Nossa equipe instala o sensor durante uma manutenção normal, sem parar a sua produção.</p>
-          </div>
-        </div>
-        <div class="step reveal">
-          <div class="step-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12.5a10 10 0 0 1 14 0"/>
-              <path d="M8.5 16a5 5 0 0 1 7 0"/>
-              <circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/>
-            </svg>
-          </div>
-          <div>
-            <h4>Monitoramento contínuo</h4>
-            <p>O funcionamento do equipamento é acompanhado remotamente, dia e noite, sem depender de ronda manual.</p>
-          </div>
-        </div>
-        <div class="step reveal">
-          <div class="step-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3a5 5 0 0 0-5 5v3.5c0 .8-.3 1.6-.9 2.2L5 15h14l-1.1-1.3a3 3 0 0 1-.9-2.2V8a5 5 0 0 0-5-5Z"/>
-              <path d="M9.5 18a2.5 2.5 0 0 0 5 0"/>
-            </svg>
-          </div>
-          <div>
-            <h4>Alerta antes da parada</h4>
-            <p>Ao identificar um padrão de risco, avisamos você e já planejamos a intervenção antes do prejuízo.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="pricing-note reveal reveal-right">
-        <span class="label">Como funciona a cobrança</span>
-        <p>Mensalidade por equipamento monitorado, sem contrato de instalação separado. Você escolhe quais máquinas entram no monitoramento, e ajusta conforme a necessidade da sua produção.</p>
-        <a href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20quero%20monitorar%20meus%20equipamentos." target="_blank" rel="noopener" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.02 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
-          Quero monitorar meus equipamentos
-        </a>
-      </div>
+    <div class="rv">
+      <details>
+        <summary>Vocês atendem fora de Cambé?</summary>
+        <p>Sim. A AutPar fica em Cambé e atende a indústria de toda a região de Londrina. Se a sua fábrica fica mais longe, chame no WhatsApp e a gente conversa.</p>
+      </details>
+      <details>
+        <summary>Vocês fazem painel elétrico sob medida?</summary>
+        <p>Sim. Projetamos, montamos e testamos o painel na nossa bancada, de acordo com a necessidade da sua linha, e depois instalamos na fábrica.</p>
+      </details>
+      <details>
+        <summary>Quanto custa o monitoramento remoto?</summary>
+        <p>É uma mensalidade por equipamento monitorado, sem contrato de instalação separado. O valor depende de quantas e quais máquinas entram. Chame no WhatsApp para um orçamento.</p>
+      </details>
+      <details>
+        <summary>Vocês treinam a equipe da fábrica?</summary>
+        <p>Sim. Oferecemos capacitação técnica para a sua equipe operar e cuidar dos equipamentos no dia a dia, incluindo adequação à Norma NR12.</p>
+      </details>
     </div>
-  </div>
-</section>
-
-<!-- CTA band -->
-<section class="cta-band">
-  <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1920&q=80" alt="Solda em equipamento industrial durante instalação">
-  <div class="container">
-    <h3 class="reveal">Sua produção não pode esperar um problema acontecer para agir.</h3>
-    <a href="#contato" class="btn btn-outline-light reveal">Falar com a AutPar</a>
   </div>
 </section>
 
@@ -762,246 +661,183 @@
      CONTATO
 ========================================================= -->
 <section class="contact" id="contato">
-  <div class="container">
-    <div class="contact-head">
-      <span class="eyebrow blue reveal">Fale com a gente</span>
-      <h2 class="reveal">Vamos conversar sobre a sua indústria</h2>
-      <p class="reveal">Conte o que a sua indústria precisa (instalação, automação, manutenção ou monitoramento) e retornamos com um técnico, não com um robô de atendimento.</p>
-    </div>
+  <div class="wrap">
+    <div class="contact-box">
+      <span class="tag rv">Contato</span>
+      <h2 class="display rv">Vamos conversar sobre a sua fábrica.</h2>
 
-    <div class="contact-grid">
-      <div class="reveal reveal-left">
-        <form id="contactForm">
-          <div class="form-two">
-            <div class="form-row">
-              <label for="nome">Nome</label>
-              <input type="text" id="nome" name="nome" required placeholder="Seu nome completo">
+      <div class="contact-grid">
+        <div class="rv">
+          <form id="contactForm">
+            <div class="two">
+              <div class="field">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" name="empresa" autocomplete="organization">
+              </div>
             </div>
-            <div class="form-row">
-              <label for="empresa">Empresa</label>
-              <input type="text" id="empresa" name="empresa" placeholder="Nome da sua indústria">
+            <div class="field">
+              <label for="telefone">Telefone / WhatsApp</label>
+              <input type="tel" id="telefone" name="telefone" required autocomplete="tel" placeholder="(43) 90000-0000">
             </div>
-          </div>
-          <div class="form-row">
-            <label for="telefone">Telefone / WhatsApp</label>
-            <input type="tel" id="telefone" name="telefone" required placeholder="(43) 90000-0000">
-          </div>
-          <div class="form-row">
-            <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" required placeholder="Conte um pouco sobre o equipamento ou o problema"></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">Enviar mensagem</button>
-        </form>
+            <div class="field">
+              <label for="mensagem">O que está acontecendo?</label>
+              <textarea id="mensagem" name="mensagem" required placeholder="Conte sobre o equipamento ou o problema"></textarea>
+            </div>
+            <button type="submit" class="pill pill-red">Enviar pelo WhatsApp <svg><use href="#i-arrow"/></svg></button>
+          </form>
 
-        <div id="formSuccess">
-          <h3>Mensagem recebida.</h3>
-          <p>Abrimos o WhatsApp da AutPar com a sua mensagem pronta. Se a janela não abriu, clique no botão verde no canto da tela e fale com a gente por lá.</p>
+          <div id="formSuccess">
+            <h3 class="display">Falta só um passo.</h3>
+            <p>Abrimos o WhatsApp da AutPar com a sua mensagem pronta: é só tocar em enviar. Se a janela não abriu, use o botão verde no canto da tela.</p>
+          </div>
+        </div>
+
+        <div class="info rv">
+          <div class="info-item"><div class="k">Telefone</div><div class="v"><a href="tel:+554332532648">(43) 3253-2648</a></div></div>
+          <div class="info-item"><div class="k">WhatsApp</div><div class="v"><a href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">(43) 99654-8589</a></div></div>
+          <div class="info-item"><div class="k">Endereço</div><div class="v"><a href="https://maps.google.com/?cid=9950350503862519022" target="_blank" rel="noopener">Rua Paranaguá, 121, Jardim Ana Eliza, Cambé, PR</a></div></div>
+          <div class="info-item"><div class="k">Horário</div><div class="v">Segunda a sexta, 8h às 18h</div></div>
         </div>
       </div>
 
-      <div class="info-panel reveal reveal-right">
-        <h3>Fale direto com a AutPar</h3>
-
-        <div class="info-item">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z"/></svg></div>
-          <div>
-            <div class="t">Telefone</div>
-            <div class="v"><a href="tel:+554332532648">(43) 3253-2648</a></div>
-          </div>
-        </div>
-
-        <div class="info-item">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.02 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg></div>
-          <div>
-            <div class="t">WhatsApp</div>
-            <div class="v"><a href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">(43) 9654-8589</a></div>
-          </div>
-        </div>
-
-        <div class="info-item">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
-          <div>
-            <div class="t">Endereço</div>
-            <div class="v">Rua Paranaguá, 121, Jardim Ana Eliza, Cambé, PR</div>
-          </div>
-        </div>
-
-        <div class="info-item">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
-          <div>
-            <div class="t">Horário de atendimento</div>
-            <div class="v">Segunda a sexta, 8h às 18h</div>
-          </div>
-        </div>
-
-        <div class="info-item">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
-          <div>
-            <div class="t">Razão social</div>
-            <div class="v">Aut-Par Fabricação de Máquinas e Equipamentos Ltda</div>
-          </div>
-        </div>
-
-        <div class="info-legal">
-          CNPJ 09.333.505/0001-42. Micro empresa em atividade desde 25/01/2008, em Cambé, PR.
-        </div>
+      <div class="map rv">
+        <iframe src="https://www.google.com/maps?q=AutPar+Automa%C3%A7%C3%A3o+Industrial+Ltda.&amp;ll=-23.2984395,-51.2279714&amp;z=16&amp;output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa: AutPar, Rua Paranaguá, 121, Cambé, PR"></iframe>
       </div>
     </div>
   </div>
 </section>
 
-<!-- =========================================================
-     FOOTER
-========================================================= -->
-<!-- Botão flutuante de WhatsApp. Número em um lugar só: 5543996548589 -->
-<a class="whats-float"
-   href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
-   target="_blank" rel="noopener" aria-label="Falar com a AutPar no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.02 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
-</a>
+</main>
 
-<footer>
-  <div class="container">
+<!-- =========================================================
+     RODAPÉ
+========================================================= -->
+<footer class="footer">
+  <div class="wrap">
     <div class="footer-top">
       <div>
-        <a href="#top" class="logo-mark"><span class="brand"><span class="aut">Aut</span><span class="par">Par</span></span></a>
-        <p class="footer-tagline">Instalação, manutenção e monitoramento industrial em Cambé, PR, desde 2008.</p>
+        <h2 class="display">Sua máquina não pode esperar.</h2>
+        <a class="pill pill-red" href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Falar com a AutPar <svg><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="footer-col">
-        <h4>Navegação</h4>
-        <ul>
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#diferencial">Monitoramento</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Contato</h4>
-        <ul>
-          <li><a href="tel:+554332532648">(43) 3253-2648</a></li>
-          <li><a href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp (43) 9654-8589</a></li>
-          <li>Rua Paranaguá, 121, Cambé, PR</li>
-          <li>CNPJ 09.333.505/0001-42</li>
-        </ul>
+      <div class="footer-cols">
+        <div>
+          <h4>Páginas</h4>
+          <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#trabalho">Trabalho</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#monitoramento">Monitoramento</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="tel:+554332532648">(43) 3253-2648</a></li>
+            <li><a href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">(43) 99654-8589</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Onde</h4>
+          <ul>
+            <li>Rua Paranaguá, 121</li>
+            <li>Cambé, PR</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div class="footer-bottom">
+
+    <div class="giant" id="giant" aria-hidden="true"><span id="giantText"><span class="a">Aut</span><span class="p">Par</span></span></div>
+
+    <div class="legal">
       <span>© <span id="year"></span> Aut-Par Fabricação de Máquinas e Equipamentos Ltda.</span>
       <span>CNPJ 09.333.505/0001-42</span>
     </div>
   </div>
 </footer>
 
+<!-- Botão flutuante de WhatsApp. Número: 5543996548589 -->
+<a class="wa-float" href="https://wa.me/5543996548589?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Aut-Par%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar com a AutPar no WhatsApp">
+  <svg><use href="#i-wa"/></svg>
+</a>
+
 <script>
 (function(){
   "use strict";
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ano no rodapé */
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
 
-  /* ---------- footer year ---------- */
-  var yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  /* anos de empresa, contados a partir de 25/01/2008 */
+  var hoje = new Date();
+  var anos = hoje.getFullYear() - 2008;
+  if (hoje.getMonth() === 0 && hoje.getDate() < 25) anos--;
+  var extenso = ['Dezoito','Dezenove','Vinte','Vinte e um','Vinte e dois','Vinte e três','Vinte e quatro','Vinte e cinco'];
+  document.querySelectorAll('[data-anos]').forEach(function(el){ el.textContent = anos; });
+  document.querySelectorAll('[data-anos-extenso]').forEach(function(el){ el.textContent = extenso[anos - 18] || anos; });
 
-  /* ---------- header on scroll + hero parallax ---------- */
-  var header = document.getElementById('siteHeader');
-  var heroImg = document.getElementById('heroImg');
-  var ticking = false;
-
-  function onScroll(){
-    var y = window.scrollY || window.pageYOffset;
-
-    if (header){
-      if (y > 40) header.classList.add('scrolled');
-      else header.classList.remove('scrolled');
-    }
-
-    if (heroImg && !reduceMotion){
-      var shift = Math.min(y * 0.18, 120);
-      heroImg.style.transform = 'translateY(' + shift + 'px)';
-    }
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', function(){
-    if (!ticking){
-      window.requestAnimationFrame(onScroll);
-      ticking = true;
-    }
-  }, { passive: true });
+  /* header: fica preto depois de sair do topo */
+  var header = document.getElementById('header');
+  function onScroll(){ header.classList.toggle('solid', window.scrollY > 60); }
+  window.addEventListener('scroll', onScroll, { passive:true });
   onScroll();
 
-  /* ---------- mobile nav toggle ---------- */
-  var navToggle = document.getElementById('navToggle');
-  if (navToggle){
-    navToggle.addEventListener('click', function(){
-      var isOpen = header.classList.toggle('nav-open');
-      navToggle.classList.toggle('open', isOpen);
-      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-
-    document.querySelectorAll('.nav-links a').forEach(function(link){
-      link.addEventListener('click', function(){
-        header.classList.remove('nav-open');
-        navToggle.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+  /* menu do celular */
+  var burger = document.getElementById('burger');
+  function setMenu(open){
+    header.classList.toggle('open', open);
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
+  burger.addEventListener('click', function(){ setMenu(!header.classList.contains('open')); });
+  document.querySelectorAll('#nav a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
 
-  /* ---------- scroll reveal (Intersection Observer) ---------- */
-  var revealEls = document.querySelectorAll('.reveal');
+  /* logo gigante do rodapé ocupa exatamente a largura do conteúdo */
+  var giant = document.getElementById('giant'), giantText = document.getElementById('giantText');
+  function fitGiant(){
+    giant.style.fontSize = '100px';
+    var w = giant.clientWidth, t = giantText.getBoundingClientRect().width;
+    if (t) giant.style.fontSize = (100 * w / t) + 'px';
+  }
+  fitGiant();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGiant);
+  window.addEventListener('resize', fitGiant);
 
-  if (reduceMotion || !('IntersectionObserver' in window)){
-    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  /* entrada suave ao rolar */
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(el){ el.classList.add('on'); });
   } else {
     var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting){
-          entry.target.classList.add('in-view');
-          io.unobserve(entry.target);
-        }
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-
-    revealEls.forEach(function(el){ io.observe(el); });
+    }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+    els.forEach(function(el){ io.observe(el); });
   }
 
-  /* ---------- contact form (front-end only) ---------- */
+  /* formulário: sem back-end, monta a mensagem e abre o WhatsApp da AutPar.
+     Para trocar o número, procure por 5543996548589. */
   var form = document.getElementById('contactForm');
-  var success = document.getElementById('formSuccess');
-
-  if (form){
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      // NOTE: este formulário ainda não envia dados para nenhum servidor.
-      // Para publicar de verdade, conecte a um endpoint (ex.: Formspree,
-      // função serverless própria, ou back-end da empresa) e faça um
-      // fetch() com os dados de 'form' para esse endpoint aqui.
-      // O formulário não tem back-end. Em vez de perder a mensagem, ele monta
-      // o texto e abre o WhatsApp da AutPar já preenchido, com aviso de que
-      // veio pelo site. Para trocar o número, procure por 5543996548589.
-      var val = function(id){
-        var el = document.getElementById(id);
-        return el && el.value ? el.value.trim() : '';
-      };
-      var linhas = ['Olá! Vim pelo site da Aut-Par e gostaria de mais informações.', ''];
-      if (val('nome'))     linhas.push('Nome: ' + val('nome'));
-      if (val('empresa'))  linhas.push('Empresa: ' + val('empresa'));
-      if (val('telefone')) linhas.push('Telefone: ' + val('telefone'));
-      if (val('mensagem')) linhas.push('', val('mensagem'));
-
-      window.open(
-        'https://wa.me/5543996548589?text=' + encodeURIComponent(linhas.join('\n')),
-        '_blank',
-        'noopener'
-      );
-
-      form.style.display = 'none';
-      if (success) success.style.display = 'block';
-    });
-  }
-
+  var ok = document.getElementById('formSuccess');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ var el = document.getElementById(id); return el && el.value ? el.value.trim() : ''; };
+    var linhas = ['Olá! Vim pelo site da Aut-Par e gostaria de mais informações.', ''];
+    if (v('nome'))     linhas.push('Nome: ' + v('nome'));
+    if (v('empresa'))  linhas.push('Empresa: ' + v('empresa'));
+    if (v('telefone')) linhas.push('Telefone: ' + v('telefone'));
+    if (v('mensagem')) linhas.push('', v('mensagem'));
+    window.open('https://wa.me/5543996548589?text=' + encodeURIComponent(linhas.join('\n')), '_blank', 'noopener');
+    form.style.display = 'none';
+    ok.style.display = 'block';
+  });
 })();
 </script>
 
